@@ -72,8 +72,8 @@
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "07:00",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "06:00",
           "closes": "21:00"
         }
       ]
@@ -81,333 +81,300 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="style.css?v=home-live-1">
+  <link rel="preload" as="image" href="Images/home/slide-pose.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="home.css?v=51">
 </head>
 <body class="home-page">
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="/"><img src="Images/logo-horizontal.png" alt="PsyYogshala"></a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a class="active" href="/">Home</a>
-        <a href="/about">About</a>
-        <a href="/programs">Programs</a>
-        <a href="/studio">Studio</a>
-        <a href="/contact">Contact</a>
-      </nav>
-    </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="rail" aria-hidden="true"></div>
+  <header class="site-header" data-header>
+    <a class="brand" href="/"><img src="Images/home/logo-sign.webp" alt="PsyYogshala" width="733" height="186"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="nav-toggle__bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
+    </button>
+    <nav class="nav-links" id="site-nav" aria-label="Main navigation">
+      <a class="active" aria-current="page" href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/programs">Programs</a>
+      <a href="/studio">Studio</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <a class="btn btn-book btn-small header-book" href="https://zohosecurepay.in/checkout/yiachpqm-qpbxptgtx6dac/Drop-In-Pass" target="_blank" rel="noopener noreferrer">Book a Class</a>
   </header>
 
-  <main class="main-content home-main">
-    <section class="hero home-hero home-hero--cinematic" aria-label="PsyYogshala studio">
-      <div class="hero-carousel" data-hero-carousel aria-hidden="true">
-        <img class="hero-carousel__slide is-active" src="Images/hero1.png" alt="" fetchpriority="high" decoding="async">
-        <img class="hero-carousel__slide" src="Images/hero2.jpg" alt="" decoding="async">
-        <img class="hero-carousel__slide" src="Images/hero3.jpg" alt="" decoding="async">
-        <img class="hero-carousel__slide" src="Images/hero4.jpg" alt="" decoding="async">
-        <img class="hero-carousel__slide" src="Images/about.png" alt="" decoding="async">
-        <img class="hero-carousel__slide" src="Images/instructor.png" alt="" decoding="async">
-        <img class="hero-carousel__slide" src="Images/welcome.png" alt="" decoding="async">
+  <main id="main">
+    <section class="hero wrap" data-hero aria-label="PsyYogshala studio">
+      <p class="topline">For anyone who keeps meaning to start yoga “one of these days”…</p>
+      <h1 class="headline"><span>You don’t need to be <b>flexible</b> to start yoga.</span> <strong>You just need <em>one class.</em></strong></h1>
+      <div class="hero-card">
+      <div class="hero__media" data-hero-slides>
+        <img class="is-on" src="Images/home/slide-pose.webp" alt="A seated yoga pose in the PsyYogshala studio" width="1254" height="1010" fetchpriority="high">
+        <img src="Images/home/slide-beach.webp" alt="A teacher leading a small class on the beach" width="1248" height="970" fetchpriority="low">
+        <img class="slide-roof" src="Images/home/hero.webp" alt="A rooftop triangle pose above the palm trees" width="1456" height="720" fetchpriority="low">
+        <img src="Images/home/slide-students.webp" alt="Students smiling together in the studio after class" width="1300" height="1019" fetchpriority="low">
       </div>
-      <div class="home-hero__veil" aria-hidden="true"></div>
-      <div class="container">
-        <div class="home-hero-copy home-hero-copy--overlay">
-          <p class="eyebrow" data-motion style="--motion-delay: 0ms">Mangaluru · Live Online &amp; In-Studio</p>
-          <h1 data-motion style="--motion-delay: 70ms">A space dedicated to communal <span class="hero-accent">well-being</span> through mindful movement.</h1>
-          <p class="lead" data-motion style="--motion-delay: 160ms">
-            Traditional Hatha yoga meets modern alignment. Build a practice that supports
-            your body through every stage of life — including specialized prenatal and
-            postpartum care.
-          </p>
-          <div class="button-row" data-motion style="--motion-delay: 230ms">
-            <a class="btn btn-primary" href="https://zohosecurepay.in/checkout/n10kfpui-qpbxptgtydyrc/Drop-In-Pass" target="_blank" rel="noopener noreferrer">Book a Class</a>
-            <a class="btn btn-hero-text" href="/programs">Explore Programs →</a>
-          </div>
-        </div>
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="hero__dots" data-hero-dots role="group" aria-label="Photo slideshow">
+        <button type="button" aria-label="Show photo 1" aria-current="true"></button>
+        <button type="button" aria-label="Show photo 2"></button>
+        <button type="button" aria-label="Show photo 3"></button>
+        <button type="button" aria-label="Show photo 4"></button>
+        <button type="button" class="hero__pause" aria-label="Pause slideshow" aria-pressed="false"></button>
       </div>
-    </section>
-
-    <section class="section section-compact launch-banner-section">
-      <div class="container">
-        <div class="launch-banner" data-motion>
-          <div class="launch-banner__pattern" aria-hidden="true">
-            <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" focusable="false">
-              <circle cx="700" cy="40" r="140" fill="rgba(255,255,255,0.06)"/>
-              <circle cx="60" cy="260" r="170" fill="rgba(255,255,255,0.05)"/>
-            </svg>
-          </div>
-          <div class="launch-banner__content">
-            <span class="launch-banner__badge">
-              <span class="launch-banner__dot" aria-hidden="true"></span>
-              Founding Member Launch
-            </span>
-            <h2 class="launch-banner__title">Our Studio Is Now Open in Mangalore.</h2>
-            <p class="launch-banner__lead">
-              Step into PsyYogshala's new boutique home — traditional Hatha yoga meets modern
-              movement, with founding member pricing while we're just getting started.
-            </p>
-          </div>
-          <a class="btn btn-cta launch-banner__cta" href="/studio">
-            Explore the Studio
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-compact live-pulse-section" aria-label="Upcoming class">
-      <div class="container">
-        <div class="live-pulse" data-live-pulse data-motion data-state="next">
-          <div class="live-pulse__signal" aria-hidden="true">
-            <span class="live-pulse__dot"></span>
-          </div>
-          <div class="live-pulse__copy">
-            <p class="live-pulse__kicker" data-pulse-kicker>Next class</p>
-            <h2 class="live-pulse__title" data-pulse-title>Loading the studio clock…</h2>
-            <p class="live-pulse__meta" data-pulse-meta>Mangaluru time · in-studio and live online</p>
-          </div>
-          <p class="live-pulse__countdown" data-pulse-countdown>Checking today's flow</p>
-          <a class="btn btn-primary live-pulse__cta" data-pulse-cta href="https://zohosecurepay.in/checkout/n10kfpui-qpbxptgtydyrc/Drop-In-Pass" target="_blank" rel="noopener noreferrer">Reserve your mat</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-soft social-feed-section" aria-labelledby="social-feed-heading">
-      <div class="container">
-        <div class="social-feed" data-social-feed>
-          <div class="social-feed__intro" data-motion>
-            <p class="eyebrow">Live from the studio</p>
-            <h2 id="social-feed-heading">The practice, as it unfolds</h2>
-            <p class="social-feed__lead">
-              Fresh class films from YouTube, plus Instagram and Facebook so you can step into the room before you arrive.
-            </p>
-            <div class="social-feed__filters" data-social-filters role="group" aria-label="Filter social feed">
-              <button type="button" class="social-filter" data-social-filter="all" aria-pressed="true">All</button>
-              <button type="button" class="social-filter" data-social-filter="youtube" aria-pressed="false">YouTube</button>
-              <button type="button" class="social-filter" data-social-filter="instagram" aria-pressed="false">Instagram</button>
-              <button type="button" class="social-filter" data-social-filter="facebook" aria-pressed="false">Facebook</button>
-            </div>
-            <p class="social-feed__status" data-social-status>Gathering the latest posts…</p>
-          </div>
-          <div class="social-feed__grid" data-social-grid data-motion style="--motion-delay: 80ms"></div>
-          <dialog class="social-player" data-social-player aria-label="Class film">
-            <button type="button" class="social-player__close" data-social-close aria-label="Close video">Close</button>
-            <div class="social-player__frame">
-              <iframe data-social-frame title="PsyYogshala class film" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </dialog>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-soft warm-band">
-      <div class="container split welcome-band">
-        <img class="welcome-image" data-motion style="--motion-delay: 0ms" src="Images/about.png" alt="Calm yoga space at PsyYogshala">
-        <article class="card philosophy-card" data-motion style="--motion-delay: 80ms">
-          <h2>Meet Your Teacher</h2>
-          <p>
-            I am Gloria Barbara Menezes. I am an Advanced Certified Yoga Teacher,
-            having completed my 500-Hour Yoga Teacher Training (500 YTT) from the
-            <a class="trust-link" href="https://patanjaliyogafoundation.com/" target="_blank" rel="noopener noreferrer">Patanjali Yoga Foundation</a>.
-          </p>
-          <p>
-            With over 8 years of personal practice and 6 years of teaching experience,
-            yoga has become more than a profession—it has been my path to finding
-            peace, strength, and balance. My approach combines traditional Hatha yoga
-            with modern movement to help you build strength, mindfulness, and balance.
-          </p>
-          <p>
-            As the founder of PSYYOGSHALA, my vision is to create a space where people
-            don't just learn yoga, but experience a journey of transformation. My classes
-            focus on mindful movement, breath awareness, alignment, strength, flexibility,
-            and overall well-being, helping each individual build a healthier body and a
-            calmer mind.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section section-soft warm-band">
-      <div class="container split welcome-band">
-        <img class="welcome-image" data-motion style="--motion-delay: 0ms" src="Images/welcome.png" alt="Welcome">
-        <article class="welcome-card" data-motion style="--motion-delay: 85ms">
-          <h2>Welcome!</h2>
-          <p>
-            Let your practice become a steady source of strength and calm. Every class
-            is thoughtfully guided to help you build consistency with care.
-          </p>
-          <ul class="list-clean welcome-points">
-            <li>Live-streamed &amp; in-person classes with guided progression</li>
-            <li>Supportive sessions for all levels</li>
-            <li>Flexible options for your routine</li>
-          </ul>
-          <div class="button-row">
-            <a class="btn btn-primary" href="https://zohosecurepay.in/checkout/n10kfpui-qpbxptgtydyrc/Drop-In-Pass" target="_blank" rel="noopener noreferrer">Book your Class</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section section-soft">
-      <div class="container">
-        <h2 class="section-title" data-motion>What You Get</h2>
-        <!-- Benefit icons: Heroicons outline 24×24 — https://heroicons.com (MIT) -->
-        <div class="benefits-grid motion-stagger-children" data-motion>
-          <article class="benefit-card">
-            <span class="benefit-icon" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" focusable="false">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
-              </svg>
-            </span>
-            <p>Live guided yoga sessions</p>
-          </article>
-          <article class="benefit-card">
-            <span class="benefit-icon" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" focusable="false">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-              </svg>
-            </span>
-            <p>Flexible timings to fit your routine</p>
-          </article>
-          <article class="benefit-card">
-            <span class="benefit-icon" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" focusable="false">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75H6A2.25 2.25 0 0 0 3.75 6v1.5M16.5 3.75H18A2.25 2.25 0 0 1 20.25 6v1.5m0 9V18A2.25 2.25 0 0 1 18 20.25h-1.5m-9 0H6A2.25 2.25 0 0 1 3.75 18v-1.5M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-              </svg>
-            </span>
-            <p>In-studio, alignment-focused classes</p>
-          </article>
-          <article class="benefit-card">
-            <span class="benefit-icon" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" focusable="false">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />
-              </svg>
-            </span>
-            <p>Safe, structured progression</p>
-          </article>
-          <article class="benefit-card">
-            <span class="benefit-icon" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" focusable="false">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
-              </svg>
-            </span>
-            <p>Specialized prenatal &amp; postpartum support</p>
-          </article>
-          <article class="benefit-card">
-            <span class="benefit-icon" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" focusable="false">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
-              </svg>
-            </span>
-            <p>Mindful sessions that reduce stress and improve mental clarity</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-compact">
-      <div class="container center-copy" data-motion>
-        <h2>Programs Designed Around You</h2>
-        <ul class="program-pills" aria-label="Program offerings">
-          <li>General Yoga Classes</li>
-          <li>Prenatal Yoga</li>
-          <li>Postpartum Recovery</li>
-          <li>Drop-In Sessions</li>
-        </ul>
-        <img class="programs-strip" data-motion style="--motion-delay: 80ms" src="Images/programs.png" alt="Programs: General Yoga, Prenatal, Postpartum, Drop-In">
-        <div class="button-row center-row" data-motion style="--motion-delay: 140ms">
-          <a class="btn btn-primary" href="/programs">Explore Programs</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-soft section-compact testimonials-section" id="testimonials">
-      <div class="container center-copy">
-        <p class="eyebrow google-reviews-kicker" data-motion style="--motion-delay: 0ms">Google Reviews</p>
-        <h2 data-motion style="--motion-delay: 50ms">Community Testimonials</h2>
-        <p class="testimonials-intro" data-motion style="--motion-delay: 90ms">
-          5.0 from 16 Google reviews — words from students who practice with Gloria in Mangaluru and online.
+      <div class="hero__copy">
+        <p class="tag">Yoga in Mangaluru &amp; live online</p>
+        <p class="hero__lead">
+          <b class="hero__hello">I’m Gloria.</b> Come to me stiff, stressed or after years away. I’ll show you every pose
+          step by step, then correct you while you hold it, so you always know
+          you’re doing it right. <strong>Here’s why that changes everything…</strong>
         </p>
+        <div class="hero__actions">
+          <a class="btn btn-book btn-large" data-magnetic href="https://zohosecurepay.in/checkout/yiachpqm-qpbxptgtx6dac/Drop-In-Pass" target="_blank" rel="noopener noreferrer">Book my first class</a>
+          <a class="text-link" href="#why">Show me why <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero__quote" data-hero-quotes role="group" aria-label="Google reviews">
+        <figure class="is-on">
+          <blockquote>“I recently tried yoga here for the very first time, and it was such a great experience!!”</blockquote>
+          <figcaption><span role="img" aria-label="5 out of 5 stars">★★★★★</span> Lakshmi DK, Google review</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“Felt rejuvenated and had the best sleep in months after class.”</blockquote>
+          <figcaption><span role="img" aria-label="5 out of 5 stars">★★★★★</span> Samantha Talwar, Google review</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“She is a wonderful teacher, very friendly and approachable.”</blockquote>
+          <figcaption><span role="img" aria-label="5 out of 5 stars">★★★★★</span> Riya Tellis, Google review</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“Gloria is attentive, knowledgeable and created a wonderful environment.”</blockquote>
+          <figcaption><span role="img" aria-label="5 out of 5 stars">★★★★★</span> Ann Dehnugar, Google review</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“Attention to detail and is great with her students.”</blockquote>
+          <figcaption><span role="img" aria-label="5 out of 5 stars">★★★★★</span> Surendra Kumar, Google review</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“Gloria is an amazing teacher and her studio has the perfect ambience.”</blockquote>
+          <figcaption><span role="img" aria-label="5 out of 5 stars">★★★★★</span> Anjeline Jose, Google review</figcaption>
+        </figure>
+      </div>
+      <div class="hero__side">
+        <dl class="facts">
+          <div><dt>First class</dt><dd><b>₹400</b>, no membership</dd></div>
+          <div><dt>Google reviews</dt><dd><a href="#testimonials"><b>5.0</b> from 16</a></dd></div>
+          <div><dt>My training</dt><dd>500 hours</dd></div>
+        </dl>
+      <div class="next-class" data-next data-state="next" role="group" aria-label="Upcoming class">
+        <span class="next-class__dot" aria-hidden="true"></span>
+        <p class="next-class__kicker" data-next-kicker>Next class</p>
+        <p class="next-class__title" data-next-title>Loading the studio clock…</p>
+        <p class="next-class__meta" data-next-meta>Mangaluru time · in-studio and live online</p>
+        <p class="next-class__count" data-next-count>Checking today's flow</p>
+        <a class="next-class__cta" data-next-cta href="https://zohosecurepay.in/checkout/yiachpqm-qpbxptgtx6dac/Drop-In-Pass" target="_blank" rel="noopener noreferrer">Reserve your mat</a>
+      </div>
+      </div>
+      </div>
+    </section>
 
-        <div class="testimonials-motion-block" data-google-reviews data-motion style="--motion-delay: 130ms">
-          <div class="google-reviews-fallback" data-reviews-fallback>
-            <div class="google-reviews-panel">
-              <div class="google-reviews-panel__copy">
-                <div class="google-reviews-brand">
-                  <span class="google-g" aria-hidden="true">G</span>
-                  <span>PsyYogshala on Google</span>
-                </div>
-                <p>
-                  Our Google Business Profile carries the latest student reviews.
-                  Open the listing to read them in full, or share how class has felt for you.
-                </p>
-                <div class="button-row center-row google-reviews-actions">
-                  <a class="btn btn-primary" href="https://maps.app.goo.gl/9u9xJYySYaHkw9UM9" target="_blank" rel="noopener noreferrer">Read Google Reviews</a>
-                  <a class="btn btn-light" href="https://search.google.com/local/writereview?cid=501252956521389804" target="_blank" rel="noopener noreferrer">Write a Review</a>
-                </div>
-              </div>
-              <div class="google-reviews-map">
-                <iframe
-                  title="PsyYogshala on Google Maps"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.4365367833443!2d74.84621707541991!3d12.879627587427384!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba35b56e4f792ad%3A0x6f4cee880125eec!2spsyyogshala!5e0!3m2!1sen!2sin!4v1787168725337!5m2!1sen!2sin"
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                  allowfullscreen
-                ></iframe>
-              </div>
-            </div>
-          </div>
-          <div class="testimonial-carousel" data-carousel tabindex="0" hidden>
-            <button type="button" class="carousel-btn carousel-prev" aria-label="Previous review">‹</button>
-            <div class="carousel-viewport">
-              <div class="carousel-track"></div>
-            </div>
-            <button type="button" class="carousel-btn carousel-next" aria-label="Next review">›</button>
-          </div>
-          <div class="carousel-dots" role="tablist" aria-label="Choose review" hidden></div>
+    <section class="welcome wrap" id="why" aria-labelledby="welcome-heading">
+      <div class="ask">
+        <img src="Images/home/welcome-close.webp" alt="A smiling yoga teacher by the sea at sunset" width="936" height="941" loading="lazy" data-motion>
+        <div class="ask__copy" data-motion>
+          <h2 id="welcome-heading">Tried yoga before and stopped?</h2>
+          <p>Maybe it wasn’t you.</p>
+          <p>Maybe the class moved too fast.</p>
+          <p>Maybe you spent the hour wondering if you were doing it wrong, and nobody told you.</p>
+          <p class="ask__turn">I’ve built my classes to be different.</p>
+        </div>
+      </div>
+      <div class="gets">
+        <img class="gets__photo" src="Images/home/class-circle.webp" alt="A teacher leading a small group through a seated practice on the beach" width="860" height="1080" loading="lazy">
+        <div class="gets__main">
+          <h3>What I do for you in every class</h3>
+          <ul class="promises" data-lines>
+            <li>I <strong>show you each pose</strong> <span>one step at a time</span></li>
+            <li>I <strong>correct your alignment</strong> <span>while you hold it</span></li>
+            <li>I <strong>keep groups small</strong> <span>so you’re never lost at the back</span></li>
+          </ul>
+        </div>
+        <ul class="extras">
+          <li>I have <strong>mats, blocks and straps ready</strong> at the studio</li>
+          <li>I take <strong>special care in pregnancy</strong> and after birth</li>
+          <li>Can’t come in? I’ll <strong>teach you live online</strong></li>
+        </ul>
+      </div>
+      <p class="gets__bridge">Why do I teach this way? <span>Because I nearly quit yoga myself…</span></p>
+    </section>
+
+    <section class="teacher wrap" aria-labelledby="teacher-heading">
+      <div class="teacher__photo" data-motion>
+        <img src="Images/home/teacher.webp" alt="Arm balance on yoga blocks in the PsyYogshala studio" width="1100" height="1241" loading="lazy">
+      </div>
+      <div class="teacher__copy" data-motion style="--motion-delay: 90ms">
+        <h2 id="teacher-heading">“I signed up for yoga <em class="mark">as a joke.</em>”</h2>
+        <p class="teacher__lead">
+          It was 2020. I was working in pageants, fashion and sales, and a yoga training
+          in Rishikesh sounded like a fun excuse to see the mountains.
+        </p>
+        <p>
+          Then it began. <strong>It was so intense that I nearly gave up in the first few days.</strong>
+          Instead, I took it as a challenge: show up on the mat, every single day.
+        </p>
+        <p>
+          I came home a different person. I went back, finished 500 hours of training with the
+          <a href="https://patanjaliyogafoundation.com/" target="_blank" rel="noopener noreferrer">Patanjali Yoga Foundation</a>,
+          and later taught through my own pregnancy, right up to the final week.
+        </p>
+        <p>
+          So if you feel stiff, nervous or out of place, I understand. <strong>Yoga isn’t about
+          touching your toes. It’s about finding your way back to yourself.</strong>
+        </p>
+        <p class="teacher__sign">Gloria Barbara Menezes<span>Founder and teacher, PsyYogshala</span></p>
+        <p class="teacher__more"><a class="text-link" href="/about">Read my whole story <span aria-hidden="true">→</span></a></p>
+        <p class="bridge">But don’t just take my word for it…</p>
+      </div>
+    </section>
+
+    <section class="reviews" id="testimonials" aria-labelledby="reviews-heading">
+      <div class="drift" data-drift aria-hidden="true">
+        <div class="drift__row">
+          <img src="Images/home/group.webp" alt="" width="1100" height="825">
+          <img src="Images/home/beach.webp" alt="" width="900" height="1200">
+          <img src="Images/home/beach-wide.webp" alt="" width="1100" height="825">
+          <img src="Images/home/pose.webp" alt="" width="900" height="900">
+        </div>
+      </div>
+      <div class="wrap section-head" data-motion>
+        <div>
+          <h2 id="reviews-heading">“The <em class="mark">best sleep in months</em> after class.”</h2>
+          <p>That’s from Samantha, one of 16 people who have reviewed my classes on Google. My rating is 5.0. Read a few, then picture your own first class.</p>
+        </div>
+        <div class="rail-buttons">
+          <button type="button" data-rail-prev aria-label="Previous review">←</button>
+          <button type="button" data-rail-next aria-label="Next review">→</button>
+        </div>
+      </div>
+      <div data-google-reviews>
+        <div data-carousel role="region" aria-label="Google reviews" tabindex="0" class="reviews__rail">
+          <div class="carousel-track"></div>
         </div>
       </div>
     </section>
 
-    <section class="section section-soft breath-section" aria-labelledby="breath-heading">
-      <div class="container">
-        <div class="breath-card" data-breath data-motion>
-          <div class="breath-card__copy">
-            <p class="eyebrow">A minute for yourself</p>
-            <h2 id="breath-heading">Breathe with the studio</h2>
-            <p class="breath-card__lead">
-              Four counts in, four to hold, four out, four to rest. Today's intention:
-              <strong data-breath-intention>Arrive in this body.</strong>
+    <section class="book" id="book" aria-labelledby="book-heading">
+      <div class="wrap book__grid">
+        <div class="book__intro" data-motion>
+          <h2 id="book-heading">Try one class. <br>Then decide.</h2>
+          <p>I won’t ask you to join anything. Just give me one hour, and see how good this can feel.</p>
+          <p class="book__price"><strong>₹400</strong> for one class</p>
+          <ul class="book__stack">
+            <li>A full hour, with me guiding you from start to finish</li>
+            <li>Premium mat and props at the studio</li>
+            <li>Come in person or join live online</li>
+          </ul>
+          <p class="book__note">The hardest part is picking a time, so start there. All times are India Standard Time.</p>
+        </div>
+        <div class="picker" data-picker data-motion style="--motion-delay: 90ms">
+          <p class="picker__status">Loading this week’s classes…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="programs wrap" aria-labelledby="programs-heading">
+      <div class="section-head" data-motion>
+        <h2 id="programs-heading">Which one sounds like you?</h2>
+        <a class="text-link" href="/programs">See all programs <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="programs__rail motion-stagger-children" data-motion>
+        <a class="program" href="/programs#general"><img src="Images/home/general.webp" alt="" width="315" height="423" loading="lazy"><span><small>I’m new, or starting again</small>General Yoga Classes</span></a>
+        <a class="program" href="/programs#prenatal"><img src="Images/home/prenatal.webp" alt="" width="315" height="423" loading="lazy"><span><small>I’m expecting</small>Prenatal Yoga</span></a>
+        <a class="program" href="/programs#postpartum"><img src="Images/home/postpartum.webp" alt="" width="315" height="423" loading="lazy"><span><small>I’ve had a baby</small>Postpartum Recovery</span></a>
+        <a class="program" href="#book"><img src="Images/home/dropin.webp" alt="" width="315" height="423" loading="lazy"><span><small>I just want to try it</small>Drop-In Sessions</span></a>
+      </div>
+    </section>
+
+    <section class="studio wrap" data-expand aria-labelledby="studio-heading">
+      <div class="studio__frame" data-motion>
+          <img src="Images/home/studio.webp" alt="The PsyYogshala studio building in Mangalore, lit up in the evening" width="1448" height="1086" loading="lazy">
+          <div class="studio__copy">
+            <p class="tag">Founding Member Launch</p>
+            <h2 id="studio-heading">Loved your first class? Pay less for the next ones.</h2>
+            <p>
+              I’ve just opened my studio in Mangalore, and I want to thank my first members.
+              Both passes give you <strong>unlimited classes, Monday to Saturday</strong>.
             </p>
-            <p class="breath-card__phase" data-breath-phase>Ready when you are</p>
-            <p class="breath-card__timer" data-breath-timer>1:00</p>
-            <button type="button" class="btn btn-primary" data-breath-toggle>Begin 1-minute breath</button>
-          </div>
-          <div class="breath-card__visual" aria-hidden="true">
-            <div class="breath-orb" data-breath-circle>
-              <span></span>
-            </div>
+            <ul class="offers">
+              <li><span>Monthly Pass</span><b>₹4,400</b></li>
+              <li><span>3-Month Pass</span><b>₹12,000</b><small>You save ₹1,200, and I’ll give you a custom mat</small></li>
+            </ul>
+            <a class="text-link" href="/programs#passes">Compare every pass <span aria-hidden="true">→</span></a>
           </div>
         </div>
+    </section>
+
+    <section class="films wrap" aria-labelledby="films-heading" data-films>
+      <div class="section-head" data-motion>
+        <div>
+          <h2 id="films-heading">Not sure yet? Watch first.</h2>
+          <p>See what practising with me really looks like. Then ask yourself the question everyone asks…</p>
+        </div>
+        <p class="films__links">
+          <a class="text-link" href="https://www.youtube.com/@psyyogshala" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a class="text-link" href="https://www.instagram.com/psyyogshala/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a class="text-link" href="https://www.facebook.com/psyyogshala" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </p>
+      </div>
+      <div class="films__grid" data-films-grid></div>
+      <dialog class="player" data-player aria-label="Class film">
+        <button type="button" data-player-close>Close</button>
+        <iframe data-player-frame title="PsyYogshala class film" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </dialog>
+    </section>
+
+    <section class="doubts wrap" aria-labelledby="doubts-heading">
+      <div class="doubts__head" data-motion>
+        <h2 id="doubts-heading">“But what if I…”</h2>
+        <p>I’ve heard every one of these. Here’s my honest answer.</p>
+        <img src="Images/home/studio-blocks.webp" alt="PsyYogshala yoga blocks and bolsters laid out in the studio" width="960" height="900" loading="lazy">
+      </div>
+      <div class="doubts__list" data-motion>
+        <article><h3>…can’t touch my toes?</h3><p><strong>Then you’re in good company.</strong> I’ll use blocks, straps and chairs to bring the pose to you, so you never have to force it.</p></article>
+        <article><h3>…have never done yoga?</h3><p><strong>I welcome all levels.</strong> My Chair Yoga &amp; Strength class is supportive and suits different fitness levels. Just follow me, one step at a time.</p></article>
+        <article><h3>…am pregnant or a new mother?</h3><p><strong>I taught through my own pregnancy.</strong> Check with your doctor, then <a href="https://api.whatsapp.com/send?phone=919108983777" target="_blank" rel="noopener noreferrer">message me on WhatsApp</a> and I’ll help you find the right place to begin.</p></article>
+        <article><h3>…can’t get to the studio?</h3><p><strong>Join me live from home.</strong> I’ll still guide you and correct you by voice as you practise.</p></article>
       </div>
     </section>
 
-    <section class="section section-compact section-cta section-cta-home">
-      <div class="container container-cta-home">
-        <div class="cta-box cta-box--home" data-motion>
-          <div class="cta-box-text">
-            <h2>Ready When You Are</h2>
-            <p class="cta-box-lead">
-              Begin your first guided class and build a practice that stays with you.
-            </p>
-          </div>
-          <div class="cta-box-action cta-box-actions-home">
-            <a class="btn btn-cta" href="https://zohosecurepay.in/checkout/n10kfpui-qpbxptgtydyrc/Drop-In-Pass" target="_blank" rel="noopener noreferrer">Book Your Class</a>
-            <a class="btn btn-cta-secondary" href="/programs">View Programs</a>
-          </div>
+    <section class="finale wrap" data-finale>
+      <div class="finale__card">
+      <div class="breath" data-breath aria-labelledby="breath-heading">
+        <div class="breath__visual" aria-hidden="true"><div class="breath__orb" data-breath-circle></div></div>
+        <div class="breath__copy">
+          <h2 id="breath-heading">Before you decide, breathe.</h2>
+          <p>
+            Give me one minute. Four counts in, four to hold, four out, four to rest.
+            Notice how you feel at the end, then imagine a whole hour. Today’s intention:
+            <strong data-breath-intention>Arrive in this body.</strong>
+          </p>
+          <p class="breath__now"><span data-breath-phase aria-live="polite">Ready when you are</span><span data-breath-timer>1:00</span></p>
+          <button type="button" class="btn btn-ghost" data-breath-toggle>Begin 1-minute breath</button>
         </div>
       </div>
+      <div class="closing" data-motion>
+        <h2>I’ll have <em class="mark">your mat</em> ready.</h2>
+        <p>You can keep meaning to start. Or you can take one class with me and know.</p>
+        <div class="closing__actions">
+          <a class="btn btn-book btn-large" data-magnetic href="https://zohosecurepay.in/checkout/yiachpqm-qpbxptgtx6dac/Drop-In-Pass" target="_blank" rel="noopener noreferrer">Book my first class</a>
+          <a class="text-link" href="https://api.whatsapp.com/send?phone=919108983777" target="_blank" rel="noopener noreferrer">Ask me a question</a>
+        </div>
+        <p class="closing__ps"><strong>P.S.</strong> Skipped to the end? Here’s the short version: one full hour with me, in the studio or live online, for ₹400. No membership needed. I’d love to meet you. <strong>– Gloria</strong></p>
+      </div>
+      </div>
     </section>
-
   </main>
 
   <footer class="site-footer">
@@ -423,6 +390,8 @@
         <a href="/studio">Studio</a>
         ·
         <a href="/contact">Contact</a>
+        ·
+        <a href="/schedule">Schedule</a>
       </p>
     </div>
     <div class="container footer-bottom">
@@ -441,6 +410,31 @@
     </div>
   </footer>
 
+  <dialog class="reserve" data-reserve aria-labelledby="reserve-heading">
+    <form>
+      <button type="button" class="reserve__close" data-reserve-close aria-label="Close">×</button>
+      <h2 id="reserve-heading">Reserve your mat</h2>
+      <label for="reserve-name">Name</label>
+      <input id="reserve-name" name="name" type="text" autocomplete="name" maxlength="80" pattern=".*\S.*" required>
+      <label for="reserve-phone">Phone</label>
+      <input id="reserve-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" required>
+      <label for="reserve-slot">Class</label>
+      <select id="reserve-slot" name="slot" required></select>
+      <button type="submit" class="btn btn-book btn-large">Continue to payment</button>
+      <p class="reserve__price">₹400 / class. You’ll pay on the next page.</p>
+      <div class="reserve__problem" data-reserve-problem role="alert" hidden>
+        We couldn’t save your class. Please try again, or
+        <a href="https://zohosecurepay.in/checkout/yiachpqm-qpbxptgtx6dac/Drop-In-Pass">pay now</a> and
+        <a href="https://api.whatsapp.com/send?phone=919108983777" target="_blank" rel="noopener noreferrer">tell us your class on WhatsApp</a>.
+      </div>
+    </form>
+  </dialog>
+
+  <div class="book-bar" data-book-bar>
+    <p><strong data-next-title>Next class</strong><span data-next-meta>Mangaluru time</span></p>
+    <a class="btn btn-book btn-small" href="https://zohosecurepay.in/checkout/yiachpqm-qpbxptgtx6dac/Drop-In-Pass" target="_blank" rel="noopener noreferrer">Book a Class</a>
+  </div>
+
   <a class="whatsapp-fab" href="https://api.whatsapp.com/send?phone=919108983777" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" focusable="false" aria-hidden="true">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
@@ -452,14 +446,10 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script src="whatsapp-chat.js" defer></script>
-  <script src="sheet-config.js" defer></script>
-  <script src="sheet-submit.js" defer></script>
   <script src="motion.js" defer></script>
-  <script src="hero-carousel.js?v=5" defer></script>
   <script src="google-reviews.js" defer></script>
-  <script src="carousel.js" defer></script>
-  <script src="live-pulse.js" defer></script>
-  <script src="social-feed.js" defer></script>
   <script src="breath-practice.js" defer></script>
+  <script src="sheet-config.js" defer></script>
+  <script src="home.js?v=5" defer></script>
 </body>
 </html>
