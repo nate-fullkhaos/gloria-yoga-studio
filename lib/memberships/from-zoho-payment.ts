@@ -68,11 +68,11 @@ const PAGE_RULES: Array<{
 ]
 
 const AMOUNT_RULES: Record<string, MembershipGrant> = {
-  '350': { type: 'DROP_IN', creditsRemaining: 1, durationMonths: 1 },
-  '2800': { type: 'EIGHT_CLASS', creditsRemaining: 8, durationMonths: 1 },
-  '3500': { type: 'TWELVE_CLASS', creditsRemaining: 12, durationMonths: 1 },
-  '3900': { type: 'MONTHLY', creditsRemaining: 0, durationMonths: 1 },
-  '10500': { type: '3MONTH', creditsRemaining: 0, durationMonths: 3 },
+  '400': { type: 'DROP_IN', creditsRemaining: 1, durationMonths: 1 },
+  '3200': { type: 'EIGHT_CLASS', creditsRemaining: 8, durationMonths: 1 },
+  '3900': { type: 'TWELVE_CLASS', creditsRemaining: 12, durationMonths: 1 },
+  '4400': { type: 'MONTHLY', creditsRemaining: 0, durationMonths: 1 },
+  '12000': { type: '3MONTH', creditsRemaining: 0, durationMonths: 3 },
 }
 
 export function normalizeAmount(amount: string | number | undefined): string {

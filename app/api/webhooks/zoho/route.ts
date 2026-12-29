@@ -1,6 +1,7 @@
-import { createClient } from '@supabase/supabase-js'
+import { createHash, timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
-import { resolveMembershipGrant } from '@/lib/memberships/from-zoho-payment'
+import { normalizeAmount, resolveMembershipGrant } from '@/lib/memberships/from-zoho-payment'
+import { createSupabaseAdminClient } from '@/lib/supabase/admin'
 
 export const runtime = 'nodejs'
 
@@ -15,20 +16,19 @@ type ZohoPaymentPayload = {
 
 const ZOHO_DROP_IN_PAGE_ID = '3641595000000071012'
 
-function unauthorized() {
-  return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
-}
-
-function isAuthorized(request: Request): boolean {
+/** 'verified' = correct secret, 'unverified' = no secret configured on the server. */
+function checkSender(request: Request): 'verified' | 'unverified' | 'rejected' {
   const secret = process.env.ZOHO_WEBHOOK_SECRET
-  if (!secret) return true
+  if (!secret) return 'unverified'
 
-  const headerSecret =
+  const received =
     request.headers.get('x-zoho-webhook-secret') ??
-    request.headers.get('x-webhook-secret')
-  const bearer = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '')
-
-  return headerSecret === secret || bearer === secret
+    request.headers.get('x-webhook-secret') ??
+    request.headers.get('authorization')?.replace(/^Bearer\s+/i, '') ??
+    ''
+  const a = createHash('sha256').update(received).digest()
+  const b = createHash('sha256').update(secret).digest()
+  return timingSafeEqual(a, b) ? 'verified' : 'rejected'
 }
 
 function parseWebhookBody(rawText: string, contentType: string): ZohoPaymentPayload {
@@ -39,125 +39,47 @@ function parseWebhookBody(rawText: string, contentType: string): ZohoPaymentPayl
   return JSON.parse(rawText) as ZohoPaymentPayload
 }
 
-function failsafeErrorResponse(err: unknown) {
-  console.error("Zoho Webhook Error:", err)
-  const error = err instanceof Error ? err : new Error(String(err))
-  return NextResponse.json(
-    { success: false, error: error.message, stack: error.stack },
-    { status: 200 }
-  )
-}
+const text = (value: unknown) => (value === undefined || value === null ? null : String(value).trim() || null)
 
 export async function POST(req: Request) {
+  const sender = checkSender(req)
+  if (sender === 'rejected') {
+    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
+  }
+
+  const rawText = await req.text()
+  let body: ZohoPaymentPayload | null
   try {
-    if (!isAuthorized(req)) {
-      return unauthorized()
-    }
+    body = parseWebhookBody(rawText, req.headers.get('content-type') ?? '')
+  } catch {
+    body = null
+  }
+  if (!body || typeof body !== 'object') {
+    return NextResponse.json({ success: false, error: 'Invalid request body' }, { status: 400 })
+  }
 
-    const rawText = await req.text()
-    const contentType = req.headers.get('content-type') ?? ''
+  const paymentPage = rawText.includes(ZOHO_DROP_IN_PAGE_ID) ? ZOHO_DROP_IN_PAGE_ID : String(body.payment_page ?? '')
+  const amount = normalizeAmount(body.amount)
 
-    let parsed: ZohoPaymentPayload
-    try {
-      parsed = parseWebhookBody(rawText, contentType)
-    } catch {
-      return NextResponse.json(
-        { success: false, error: 'Invalid request body' },
-        { status: 400 }
-      )
-    }
-
-    const payment_page = rawText.includes(ZOHO_DROP_IN_PAGE_ID)
-      ? String(ZOHO_DROP_IN_PAGE_ID)
-      : String(parsed.payment_page ?? '')
-
-    const body: ZohoPaymentPayload = {
-      email: parsed.email,
-      name: parsed.name,
-      phone: parsed.phone,
-      payment_page,
-      amount: parsed.amount,
-      transaction_id: parsed.transaction_id,
-    }
-
-    console.log('[zoho webhook] received payload', body)
-
-    const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
-    const name = typeof body.name === 'string' ? body.name.trim() : ''
-    const phone = typeof body.phone === 'string' ? body.phone.trim() : null
-
-    if (!email || !name) {
-      return NextResponse.json(
-        { success: false, error: 'email and name are required', received: body },
-        { status: 400 }
-      )
-    }
-
-    const grant = resolveMembershipGrant(String(payment_page), body.amount)
-    if (!grant) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: 'Unrecognized payment_page or amount',
-          payment_page: body.payment_page ?? null,
-          amount: body.amount ?? null,
-        },
-        { status: 400 }
-      )
-    }
-
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-    const supabase = createClient(supabaseUrl, supabaseKey)
-
-    const { data: existingPractitioner, error: lookupError } = await supabase
-      .from('practitioners')
-      .select('id, credits')
-      .eq('email', email)
-      .maybeSingle()
-
-    if (lookupError) {
-      throw new Error(lookupError.message || 'Failed to look up practitioner')
-    }
-
-    const creditsToAdd = grant.creditsRemaining
-
-    if (existingPractitioner?.id) {
-      const currentCredits = Number(existingPractitioner.credits ?? 0)
-      const { error: updateError } = await supabase
-        .from('practitioners')
-        .update({
-          name,
-          phone,
-          credits: currentCredits + creditsToAdd,
-        })
-        .eq('email', email)
-
-      if (updateError) {
-        throw new Error(updateError.message || 'Failed to update practitioner')
-      }
-    } else {
-      const { error: insertError } = await supabase.from('practitioners').insert({
-        email,
-        name,
-        phone,
-        credits: creditsToAdd,
-      })
-
-      if (insertError) {
-        throw new Error(insertError.message || 'Failed to insert practitioner')
-      }
-    }
-
-    console.log('[zoho webhook] credits granted', {
-      email,
-      transaction_id: body.transaction_id ?? null,
-      type: grant.type,
-      credits_added: creditsToAdd,
+  try {
+    // Saves the payment, the student and their pass together. Unclear payments are
+    // kept for review in /admin instead of being turned away.
+    const { data, error } = await createSupabaseAdminClient().rpc('record_payment', {
+      p_source: 'ZOHO',
+      p_recorded_by: 'zoho-webhook',
+      p_plan: resolveMembershipGrant(paymentPage, body.amount)?.type ?? null,
+      p_amount: /^\d+(\.\d+)?$/.test(amount) ? Number(amount) : null,
+      p_name: text(body.name),
+      p_email: text(body.email),
+      p_phone: text(body.phone),
+      p_transaction_id: text(body.transaction_id),
+      p_review_reason: sender === 'unverified' ? 'Check it in Zoho, the webhook secret is not set' : null,
     })
-
-    return NextResponse.json({ success: true, data: body })
+    if (error) throw new Error(error.message)
+    return NextResponse.json({ success: true, duplicate: Boolean(data?.duplicate), needsReview: Boolean(data?.needs_review) })
   } catch (err) {
-    return failsafeErrorResponse(err)
+    // A 500 makes the failure visible to Zoho. Sending it again is safe.
+    console.error('[zoho webhook]', err instanceof Error ? err.message : err)
+    return NextResponse.json({ success: false, error: 'Could not record the payment' }, { status: 500 })
   }
 }
