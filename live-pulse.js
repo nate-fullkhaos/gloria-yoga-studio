@@ -4,7 +4,7 @@
 
   const TZ = "Asia/Kolkata";
   const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  const BOOK_URL = "https://zohosecurepay.in/checkout/n10kfpui-qpbxptgtydyrc/Drop-In-Pass";
+  const BOOK_URL = "https://zohosecurepay.in/checkout/yiachpqm-qpbxptgtx6dac/Drop-In-Pass";
 
   const kicker = root.querySelector("[data-pulse-kicker]");
   const title = root.querySelector("[data-pulse-title]");
@@ -179,8 +179,8 @@
     })
     .catch(() => {
       text(kicker, "Live in Mangaluru");
-      text(title, "Guided Hatha, morning to twilight");
-      text(meta, "Online and in-studio · Monday to Friday");
+      text(title, "Yoga classes, morning to night");
+      text(meta, "Online and in-studio · Monday to Saturday");
       text(countdown, "Open the weekly schedule");
       if (cta) {
         cta.textContent = "View programs";
